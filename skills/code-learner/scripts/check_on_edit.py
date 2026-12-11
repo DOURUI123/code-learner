@@ -72,8 +72,10 @@ def main() -> int:
     print("\n".join(problems), file=sys.stderr)
     print("(`python align_comments.py --write <file>` aligns comment columns in place)", file=sys.stderr)
     if defensive:
-        print(f"(a check the user explicitly asked for stays: put `{USER_REQUESTED}` in that line's comment)",
-              file=sys.stderr)
+        print("This file follows the code-learner skill (load it with the Skill tool if it is not loaded): main flow "
+              "only, no defensive checks. Unless the user already confirmed this check after you told them it "
+              "conflicts with that rule, undo it and ask the user first. Only a check the user confirmed stays, with "
+              f"`{USER_REQUESTED}` in the comment of each of its lines.", file=sys.stderr)
     return 2
 
 
