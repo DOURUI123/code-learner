@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-12-11
+
+- Hook: when it finds a defensive check, it now tells Claude to undo it and ask the user first unless the user already confirmed it. Needed because a plain edit request to an existing file does not always load the skill, so the rule must also reach Claude through the hook.
+
 ## 0.1.1 — 2026-12-11
 
 - Skill renamed from `readable-scientific-code` to **`code-learner`** (folder `skills/code-learner/`; full name `readable-scientific-code:code-learner`). The plugin and marketplace keep the name `readable-scientific-code`.
