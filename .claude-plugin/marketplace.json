@@ -1,0 +1,16 @@
+{
+  "name": "readable-scientific-code",
+  "owner": {
+    "name": "Rui Dou"
+  },
+  "metadata": {
+    "description": "Marketplace for the readable-scientific-code Claude Code plugin."
+  },
+  "plugins": [
+    {
+      "name": "readable-scientific-code",
+      "source": "./",
+      "description": "Plan-first workflow for readable scientific calculation code, with an automatic format check after every edit."
+    }
+  ]
+}

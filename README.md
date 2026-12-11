@@ -1,0 +1,113 @@
+# readable-scientific-code
+
+A Claude Code plugin for writing scientific calculation code (physics, numerical methods, FEM/Newton, ML) that a researcher can read like a section of a textbook.
+
+It is a small workflow, not only a style guide:
+
+1. **Plan first.** For a request such as "write a Newton solver for …", Claude does not write code. It presents a plan — problem and scope, function tree, box flowchart, numbered equations with their source labels, implementation choices, parameters, and numbered questions — and stops.
+2. **Confirm.** You correct the plan or answer the questions. Unknown parameters stay `UNKNOWN` until you give them; Claude does not invent values.
+3. **Write to the plan.** The confirmed function tree, flowchart and equations become the file-head docstring. Every code line gets an aligned end-of-line comment that says what it means and which equation it implements. Only the main flow is kept: no try/except, finite-value checks or input guards.
+4. **Check automatically.** A hook checks each edited file and sends problems back to Claude until the file passes.
+
+Plans double as a record of the design: you see how the program is meant to work before any code exists.
+
+## Example
+
+```python
+"""
+Newton-Raphson solution of a nonlinear magnetostatic problem.
+
+Function tree:
+    solve_newton                            Newton loop: residual → convergence test → tangent → linear solve → update
+    ├─ assemble_residual (caller-supplied)  residual R(a), eq. (1)
+    └─ assemble_jacobian (caller-supplied)  tangent J(a), eq. (2)
+
+Implementation logic:
+            ┌─────────────────────────┐
+    ┌──────►│ residual R(aᵏ)  eq. (1) │
+    │       └────────────┬────────────┘
+    │                    ▼
+    │       ┌─────────────────────────┐  yes
+    │       │ ‖R‖/‖f‖ < tol?  eq. (4) │──────► return a, converged
+    │       └────────────┬────────────┘
+    │                    │ no
+    │                    ▼
+    │       ┌─────────────────────────┐
+    │       │ solve J Δa = R  eq. (2) │
+    └───────┤ a ← a + Δa      eq. (3) │
+            └─────────────────────────┘
+
+Equations:
+    (1)  R(a) = f − K(a) a
+    ...
+"""
+
+    residual = assemble_residual(a)                         # eq. (1): distance of aᵏ from equilibrium
+    if np.linalg.norm(residual) / np.linalg.norm(f) < tol:  # eq. (4): relative residual below tolerance
+        return a, k, True                                   # converged
+```
+
+The full rules are in [skills/readable-scientific-code/SKILL.md](skills/readable-scientific-code/SKILL.md).
+
+## Install
+
+The repository is private: you need read access and working GitHub credentials for git (for example `gh auth login`).
+
+In Claude Code:
+
+```
+/plugin marketplace add DOURUI123/readable-scientific-code
+/plugin install readable-scientific-code@readable-scientific-code
+```
+
+Then start a new session. The skill is available in every project; Claude uses it when you ask for calculation code, or you can ask for it by name ("use readable-scientific-code").
+
+Requirements: Python 3 on `PATH` (`python3` or `python`) for the hook; no third-party packages. On Windows the hook runs in Git Bash.
+
+If a project has its own `AGENTS.md` or `CLAUDE.md`, those instructions take precedence over the skill (for example the comment language or where settings files live).
+
+## The hook
+
+`hooks/hooks.json` registers a `PostToolUse` hook on `Write|Edit|MultiEdit`. After each edit it runs `skills/readable-scientific-code/scripts/check_on_edit.py`, which:
+
+- only looks at `.py` files whose module docstring has a line `Function tree:` (files in this format); every other file is ignored;
+- checks that every code line has an end-of-line comment and that comments are aligned per function (`align_comments.py`);
+- checks that the box flowchart is aligned (`check_flowchart.py`);
+- reports `try/except`, `raise`, `assert` and `isfinite` found in the syntax tree;
+- exits with code 2 and lists the problems, so Claude fixes them.
+
+The checks can also be run by hand:
+
+```
+python skills/readable-scientific-code/scripts/align_comments.py <file.py>          # --write aligns in place
+python skills/readable-scientific-code/scripts/check_flowchart.py <file>
+```
+
+## Repository layout
+
+```
+.claude-plugin/
+  plugin.json             plugin manifest
+  marketplace.json        lets the repository be added as a marketplace
+hooks/hooks.json          PostToolUse hook
+skills/readable-scientific-code/
+  SKILL.md                the workflow and format rules
+  references/regression.md  regression rules for changes to existing code
+  scripts/                check scripts used by the hook
+tests/
+  test_hook.py            automatic test of the hook script
+  prompts.md              behaviour tests to run by hand in Claude Code
+  fixtures/               example files for the tests
+CHANGELOG.md
+```
+
+## Development
+
+1. Edit `SKILL.md` or the scripts.
+2. Run `python tests/test_hook.py`.
+3. Try the change locally without publishing: `/plugin marketplace add <path-to-this-repository>` (or start Claude Code with `claude --plugin-dir <path>`), then run the behaviour tests in `tests/prompts.md`.
+4. Bump `version` in `.claude-plugin/plugin.json`, add an entry to `CHANGELOG.md`, commit and push. Users update with `/plugin marketplace update`.
+
+## Credits
+
+Ideas adapted from labmlai/annotated_deep_learning_paper_implementations (side-by-side notes, MIT), e-eight/scicomp-skills (numbered equations cited from code, MIT) and jwmurray/human-readable-code (split at natural boundaries, MIT).

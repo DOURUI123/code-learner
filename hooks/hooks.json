@@ -1,0 +1,17 @@
+{
+  "description": "readable-scientific-code: after a Write/Edit of a .py file in the skill's format, run the comment, flowchart and no-defensive-code checks and feed problems back to Claude.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(command -v python3 || command -v python)\" \"${CLAUDE_PLUGIN_ROOT}/skills/readable-scientific-code/scripts/check_on_edit.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
