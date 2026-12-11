@@ -1,12 +1,12 @@
 # readable-scientific-code
 
-A Claude Code plugin for writing scientific calculation code (physics, numerical methods, FEM/Newton, ML) that a researcher can read like a section of a textbook.
+A Claude Code plugin for writing scientific calculation code (physics, numerical methods, FEM/Newton, ML) that a researcher can read like a section of a textbook. It contains one skill, **`code-learner`**, and a hook that checks its output.
 
 It is a small workflow, not only a style guide:
 
 1. **Plan first.** For a request such as "write a Newton solver for …", Claude does not write code. It presents a plan — problem and scope, function tree, box flowchart, numbered equations with their source labels, implementation choices, parameters, and numbered questions — and stops.
 2. **Confirm.** You correct the plan or answer the questions. Unknown parameters stay `UNKNOWN` until you give them; Claude does not invent values.
-3. **Write to the plan.** The confirmed function tree, flowchart and equations become the file-head docstring. Every code line gets an aligned end-of-line comment that says what it means and which equation it implements. Only the main flow is kept: no try/except, finite-value checks or input guards.
+3. **Write to the plan.** The confirmed function tree, flowchart and equations become the file-head docstring. Every code line gets an aligned end-of-line comment that says what it means and which equation it implements. Only the main flow is kept: no try/except, finite-value checks or input guards. If you ask for such a check, Claude first points out the conflict and adds it only after you confirm.
 4. **Check automatically.** A hook checks each edited file and sends problems back to Claude until the file passes.
 
 Plans double as a record of the design: you see how the program is meant to work before any code exists.
@@ -47,7 +47,7 @@ Equations:
         return a, k, True                                   # converged
 ```
 
-The full rules are in [skills/readable-scientific-code/SKILL.md](skills/readable-scientific-code/SKILL.md).
+The full rules are in [skills/code-learner/SKILL.md](skills/code-learner/SKILL.md).
 
 ## Install
 
@@ -60,7 +60,7 @@ In Claude Code:
 /plugin install readable-scientific-code@readable-scientific-code
 ```
 
-Then start a new session. The skill is available in every project; Claude uses it when you ask for calculation code, or you can ask for it by name ("use readable-scientific-code").
+Then start a new session. The skill is available in every project; Claude uses it when you ask for calculation code, or you can ask for it by name ("use code-learner"; its full name is `readable-scientific-code:code-learner`).
 
 Requirements: Python 3 on `PATH` (`python3` or `python`) for the hook; no third-party packages. On Windows the hook runs in Git Bash.
 
@@ -68,19 +68,19 @@ If a project has its own `AGENTS.md` or `CLAUDE.md`, those instructions take pre
 
 ## The hook
 
-`hooks/hooks.json` registers a `PostToolUse` hook on `Write|Edit|MultiEdit`. After each edit it runs `skills/readable-scientific-code/scripts/check_on_edit.py`, which:
+`hooks/hooks.json` registers a `PostToolUse` hook on `Write|Edit|MultiEdit`. After each edit it runs `skills/code-learner/scripts/check_on_edit.py`, which:
 
 - only looks at `.py` files whose module docstring has a line `Function tree:` (files in this format); every other file is ignored;
 - checks that every code line has an end-of-line comment and that comments are aligned per function (`align_comments.py`);
 - checks that the box flowchart is aligned (`check_flowchart.py`);
-- reports `try/except`, `raise`, `assert` and `isfinite` found in the syntax tree;
+- reports `try/except`, `raise`, `assert`, `isfinite`, `isnan` and `isinf` found in the syntax tree, except on lines whose comment contains `user-requested check` (a check you explicitly asked for);
 - exits with code 2 and lists the problems, so Claude fixes them.
 
 The checks can also be run by hand:
 
 ```
-python skills/readable-scientific-code/scripts/align_comments.py <file.py>          # --write aligns in place
-python skills/readable-scientific-code/scripts/check_flowchart.py <file>
+python skills/code-learner/scripts/align_comments.py <file.py>          # --write aligns in place
+python skills/code-learner/scripts/check_flowchart.py <file>
 ```
 
 ## Repository layout
@@ -90,7 +90,7 @@ python skills/readable-scientific-code/scripts/check_flowchart.py <file>
   plugin.json             plugin manifest
   marketplace.json        lets the repository be added as a marketplace
 hooks/hooks.json          PostToolUse hook
-skills/readable-scientific-code/
+skills/code-learner/
   SKILL.md                the workflow and format rules
   references/regression.md  regression rules for changes to existing code
   scripts/                check scripts used by the hook

@@ -1,6 +1,6 @@
 """
 Check (default) or fix (--write) the end-of-line comment format of scientific code written with the
-readable-scientific-code skill (see ../SKILL.md):
+code-learner skill (see ../SKILL.md):
 
     python align_comments.py <file.py> ...            report only; changes nothing
     python align_comments.py --write <file.py> ...    align comments in place, then report

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1 — 2026-12-11
+
+- Skill renamed from `readable-scientific-code` to **`code-learner`** (folder `skills/code-learner/`; full name `readable-scientific-code:code-learner`). The plugin and marketplace keep the name `readable-scientific-code`.
+- When the user asks for a defensive check, Claude first points out the conflict with "main flow only" and asks; a confirmed check is marked `user-requested check` in its end-of-line comments.
+- Hook: also reports `isnan` and `isinf`; skips lines marked `user-requested check`.
+- Skill: while the hook is active, Claude does not rerun the check scripts by hand.
+- `tests/test_hook.py` now also checks the content of the report; new fixture `user_requested_check.py`.
+- Automated behaviour tests of 0.1.0 (`claude -p`, installed plugin, tests 1–5 of `tests/prompts.md`): all passed except test 3 (defensive check added without asking first) — fixed here.
+
 ## 0.1.0 — 2026-12-11
 
 - First release as a Claude Code plugin (previously a project skill in a research repository).

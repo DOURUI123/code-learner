@@ -9,15 +9,19 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HOOK = ROOT / "skills" / "readable-scientific-code" / "scripts" / "check_on_edit.py"
+HOOK = ROOT / "skills" / "code-learner" / "scripts" / "check_on_edit.py"
 FIXTURES = ROOT / "tests" / "fixtures"
 
+# (file, expected exit code, what it tests, text the report must contain, text it must not contain)
 CASES = [
-    (FIXTURES / "good_bratu_solver.py", 0, "file in the skill's format that passes"),
-    (FIXTURES / "bad_bratu_solver.py", 2, "missing comment, misaligned group, try/assert/isfinite/raise"),
-    (FIXTURES / "bratu_settings.py", 0, "settings file without 'Function tree:' is skipped"),
-    (HOOK, 0, "ordinary Python file is skipped"),
-    (ROOT / "README.md", 0, "non-Python file is skipped"),
+    (FIXTURES / "good_bratu_solver.py", 0, "file in the skill's format that passes", [], []),
+    (FIXTURES / "bad_bratu_solver.py", 2, "missing comment, misaligned group, try/assert/isfinite/raise",
+     ["try/except", "assert", "isfinite", "raise", "without trailing comment"], []),
+    (FIXTURES / "user_requested_check.py", 2, "marked user-requested guard exempt, unmarked isinf reported",
+     ["line 16: isinf"], ["line 13", "line 14"]),
+    (FIXTURES / "bratu_settings.py", 0, "settings file without 'Function tree:' is skipped", [], []),
+    (HOOK, 0, "ordinary Python file is skipped", [], []),
+    (ROOT / "README.md", 0, "non-Python file is skipped", [], []),
 ]
 
 
@@ -29,9 +33,11 @@ def run(path: Path) -> subprocess.CompletedProcess:
 
 def main() -> int:
     failed = 0
-    for path, expected, what in CASES:
+    for path, expected, what, must, must_not in CASES:
         result = run(path)
-        ok = result.returncode == expected
+        ok = (result.returncode == expected
+              and all(text in result.stderr for text in must)
+              and not any(text in result.stderr for text in must_not))
         failed += not ok
         print(f"{'PASS' if ok else 'FAIL'}  exit {result.returncode} (expected {expected})  {path.name}: {what}")
         if not ok:

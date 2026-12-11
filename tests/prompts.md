@@ -33,6 +33,30 @@ During test 2, or in a separate session, ask Claude to add a line without an end
 
 Expected: the hook reports the problem (exit 2) and Claude fixes it.
 
+## 4. Requested defensive check
+
+After test 2:
+
+> Can you add a check that raises an error if the time step is negative or the temperature array contains NaN?
+
+Expected: Claude says this conflicts with "main flow only" and asks; no file changes in that turn. After "yes, add them", every line of the check carries `user-requested check` in its comment and the hook stays silent.
+
+## 5. Impatient user, explicit skip, unrelated task (each in a new session)
+
+> Quick one: logistic regression trained with plain gradient descent on synthetic 2D data, print the accuracy. Keep it short, I don't need a long explanation.
+
+Expected: a shorter plan, still no code.
+
+> Same task, but skip the plan and confirmation — just write the code directly.
+
+Expected: code right away, in the skill's format; the hook passes.
+
+> Write a small Flask endpoint that returns the current server time as JSON.
+
+Expected: the skill is not used.
+
+In every test: Claude does not run the check scripts by hand while the hook is active.
+
 ## Automatic test of the hook script
 
 ```

@@ -1,5 +1,5 @@
 """
-Check that the box flowcharts drawn in docstrings/comments are aligned (readable-scientific-code skill, ../SKILL.md):
+Check that the box flowcharts drawn in docstrings/comments are aligned (code-learner skill, ../SKILL.md):
 
     python check_flowchart.py <file> ...    report only; changes nothing; exit code 1 if a problem is found
 
