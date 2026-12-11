@@ -1,6 +1,18 @@
 {
-  "description": "code-learner skill: after a Write/Edit of a .py file in the skill's format, run the comment, flowchart and no-defensive-code checks and feed problems back to Claude.",
+  "description": "code-learner skill: before editing a .py file in the skill's format, make sure the skill is loaded; after each edit, run the comment, flowchart and no-defensive-code checks and feed problems back to Claude.",
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(command -v python3 || command -v python)\" \"${CLAUDE_PLUGIN_ROOT}/skills/code-learner/scripts/pre_edit_gate.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "Write|Edit|MultiEdit",

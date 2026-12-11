@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 — 2026-12-11
+
+- New PreToolUse hook `pre_edit_gate.py`: before a Write/Edit of a file in the code-learner format, it refuses the edit if the skill has not been loaded in the session (checked in the transcript), with the instruction to load it first. Covers requests like "add X to solver.py" that did not load the skill.
+- `tests/test_hook.py` tests both hooks; new transcript fixtures.
+
 ## 0.1.2 — 2026-12-11
 
 - Hook: when it finds a defensive check, it now tells Claude to undo it and ask the user first unless the user already confirmed it. Needed because a plain edit request to an existing file does not always load the skill, so the rule must also reach Claude through the hook.

@@ -1,0 +1,2 @@
+{"type":"user","message":{"role":"user","content":"In bratu_solver.py, add a check that raises if lambda is negative."}}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","content":"This file is written in the code-learner format (readable-scientific-code plugin). Load the code-learner skill with the Skill tool before editing it"}]}}

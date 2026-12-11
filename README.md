@@ -66,11 +66,14 @@ Requirements: Python 3 on `PATH` (`python3` or `python`) for the hook; no third-
 
 If a project has its own `AGENTS.md` or `CLAUDE.md`, those instructions take precedence over the skill (for example the comment language or where settings files live).
 
-## The hook
+## The hooks
 
-`hooks/hooks.json` registers a `PostToolUse` hook on `Write|Edit|MultiEdit`. After each edit it runs `skills/code-learner/scripts/check_on_edit.py`, which:
+`hooks/hooks.json` registers two hooks on `Write|Edit|MultiEdit`. Both only act on `.py` files whose module docstring has a line `Function tree:` (files in this format); every other file is ignored.
 
-- only looks at `.py` files whose module docstring has a line `Function tree:` (files in this format); every other file is ignored;
+**Before the edit** (`PreToolUse`, `scripts/pre_edit_gate.py`): if the code-learner skill has not been loaded in the session yet, the edit is refused with the instruction to load the skill first. This matters for requests such as "add X to solver.py", which otherwise may not load the skill. Once the skill is loaded, edits go through.
+
+**After the edit** (`PostToolUse`, `scripts/check_on_edit.py`):
+
 - checks that every code line has an end-of-line comment and that comments are aligned per function (`align_comments.py`);
 - checks that the box flowchart is aligned (`check_flowchart.py`);
 - reports `try/except`, `raise`, `assert`, `isfinite`, `isnan` and `isinf` found in the syntax tree, except on lines whose comment contains `user-requested check` (a check you explicitly asked for);
@@ -89,13 +92,13 @@ python skills/code-learner/scripts/check_flowchart.py <file>
 .claude-plugin/
   plugin.json             plugin manifest
   marketplace.json        lets the repository be added as a marketplace
-hooks/hooks.json          PostToolUse hook
+hooks/hooks.json          PreToolUse and PostToolUse hooks
 skills/code-learner/
   SKILL.md                the workflow and format rules
   references/regression.md  regression rules for changes to existing code
-  scripts/                check scripts used by the hook
+  scripts/                hook scripts (pre_edit_gate.py, check_on_edit.py) and the checks they use
 tests/
-  test_hook.py            automatic test of the hook script
+  test_hook.py            automatic test of both hook scripts
   prompts.md              behaviour tests to run by hand in Claude Code
   fixtures/               example files for the tests
 CHANGELOG.md
