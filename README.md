@@ -5,6 +5,7 @@ A Claude Code plugin for writing scientific calculation code (physics, numerical
 It is a small workflow, not only a style guide:
 
 1. **Plan first.** For a request such as "write a Newton solver for …", Claude does not write code. It presents a plan — problem and scope, function tree, box flowchart, numbered equations with their source labels, implementation choices, parameters, and numbered questions — and stops.
+   Small changes that cannot change any computed number (renames, comments, typos, alignment, output text) are made directly, without a plan.
 2. **Confirm.** You correct the plan or answer the questions. Unknown parameters stay `UNKNOWN` until you give them; Claude does not invent values.
 3. **Write to the plan.** The confirmed function tree, flowchart and equations become the file-head docstring. Every code line gets an aligned end-of-line comment that says what it means and which equation it implements. Only the main flow is kept: no try/except, finite-value checks or input guards. If you ask for such a check, Claude first points out the conflict and adds it only after you confirm.
 4. **Check automatically.** A hook checks each edited file and sends problems back to Claude until the file passes.

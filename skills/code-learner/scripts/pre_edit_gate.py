@@ -21,9 +21,10 @@ MARKER = re.compile(r"^Function tree:\s*$", re.MULTILINE)
 SKILL_LOADED = re.compile(r'"skill"\s*:\s*"[^"]*code-learner"|<command-name>[^<]*code-learner')
 
 REASON = ("This file is written in the code-learner format (readable-scientific-code plugin). Load the code-learner "
-          "skill with the Skill tool before editing it, then follow it: show the user the planned change and ask "
-          "before changing the method or adding anything outside the main flow (no defensive checks unless the user "
-          "confirms them). Retry the edit after loading the skill.")
+          "skill with the Skill tool before editing it, then follow it: small changes that cannot change results "
+          "(renames, comments, typos, alignment, output text) go straight ahead; anything that touches the method or "
+          "adds a function, parameter or check needs a plan the user confirms first (no defensive checks unless the "
+          "user confirms them). Retry the edit after loading the skill.")
 
 
 def in_format(source: str) -> bool:

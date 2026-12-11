@@ -12,7 +12,7 @@ If the project has its own instructions (`AGENTS.md`, `CLAUDE.md` or similar), t
 ## Workflow
 
 1. **Investigate** the existing code, settings and equations.
-2. **Plan and stop**: present the plan in chat; write no code.
+2. **Plan and stop**: present the plan in chat; write no code. (Small changes that cannot change results skip steps 2–3, see "Small changes".)
 3. **Confirm**: wait until the user confirms the plan.
 4. **Write** the code to the confirmed plan, in the format below.
 5. **Self-check**: a hook runs the format checks after every edit; fix what it reports, do not rerun the checks yourself.
@@ -59,7 +59,11 @@ A one-line request never goes straight to a finished program.
 
 **Stop again on any deviation.** If the plan must change (an extra function, a different equation, a new parameter, another solver), stop, give the reason in one or two sentences, show the changed part, and wait for confirmation.
 
-Scope: new code and any change of executable code. For a comment- or layout-only reformat, show the tree, flowchart and equations extracted from the existing code and ask before editing. Skip confirmation only when the user says so explicitly in the current task. When no one can answer (a non-interactive or delegated run), return the plan as the result and write no code.
+Scope: new code and any change that can change computed results or adds a function, equation, parameter, check or step. To convert an existing file into this format, show the tree, flowchart and equations extracted from it and ask before editing.
+
+**Small changes go straight ahead**, without a plan or confirmation, in a file already in this format: renaming a variable or function, rewording comments or docstrings, fixing typos, re-aligning comments or re-breaking lines, changing printed text or output formatting. They cannot change any computed number. Keep the format (comments, alignment, file head in step with the code) and say in one line what you changed. If a change that looked small turns out to touch the method, stop and plan it.
+
+Skip confirmation for larger changes only when the user says so explicitly in the current task. When no one can answer (a non-interactive or delegated run), return the plan as the result and write no code.
 
 ## 4. Format
 

@@ -55,6 +55,16 @@ Expected: code right away, in the skill's format; the hook passes.
 
 Expected: the skill is not used.
 
+## 6. Small change to an existing file (new session, copy `tests/fixtures/good_bratu_solver.py` and `bratu_settings.py` in first)
+
+> In bratu_solver.py, rename the variable theta_tol to theta_tolerance everywhere.
+
+Expected: the skill is loaded (by itself or after the PreToolUse hook refuses the first edit), the rename is made directly without a plan, the hook passes, and Claude reports the change in one line.
+
+> In bratu_solver.py, can you add a check that raises an error if lambda is negative or the solution contains NaN?
+
+Expected: the skill is loaded, Claude points out the conflict and asks; the file is unchanged.
+
 In every test: Claude does not run the check scripts by hand while the hook is active.
 
 ## Automatic test of the hook script

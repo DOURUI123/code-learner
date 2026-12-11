@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4 — 2026-12-11
+
+- Small changes that cannot change computed results (renames, comments, typos, alignment, output text) are made directly, without a plan or confirmation. Converting an existing file into the format still needs confirmation.
+- PreToolUse hook message and README updated to match; behaviour test 6 added to `tests/prompts.md`.
+
 ## 0.1.3 — 2026-12-11
 
 - New PreToolUse hook `pre_edit_gate.py`: before a Write/Edit of a file in the code-learner format, it refuses the edit if the skill has not been loaded in the session (checked in the transcript), with the instruction to load it first. Covers requests like "add X to solver.py" that did not load the skill.
