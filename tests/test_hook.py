@@ -1,5 +1,5 @@
 """
-Run both hook scripts on the fixtures the way Claude Code does (JSON on stdin) and check their decisions.
+Run both hook scripts on the fixtures the way Claude Code and Codex do (JSON on stdin) and check their decisions.
 
     python tests/test_hook.py        exit code 0 when every case behaves as expected
 """
@@ -15,6 +15,8 @@ GATE = SCRIPTS / "pre_edit_gate.py"
 FIXTURES = ROOT / "tests" / "fixtures"
 NO_SKILL = FIXTURES / "transcript_without_skill.jsonl"
 WITH_SKILL = FIXTURES / "transcript_with_skill.jsonl"
+CODEX_NO_SKILL = FIXTURES / "codex_transcript_without_skill.jsonl"
+CODEX_WITH_SKILL = FIXTURES / "codex_transcript_with_skill.jsonl"
 FORMATTED = '"""\nNew file.\n\nFunction tree:\n    f    doubles x\n"""\n'
 
 # PostToolUse check: (file, expected exit code, what it tests, text the report must contain, text it must not contain)
@@ -40,8 +42,26 @@ GATE_CASES = [
 ]
 
 
-def run(script: Path, event: dict) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, str(script)], input=json.dumps(event), capture_output=True,
+# Codex apply_patch: (patch, transcript, expect deny or expected exit code, what it tests); paths relative to FIXTURES
+UPDATE = "*** Begin Patch\n*** Update File: {}\n@@\n-x\n+x\n*** End Patch"
+ADD = "*** Begin Patch\n*** Add File: new_file.py\n" + "".join("+" + line + "\n" for line in FORMATTED.splitlines()) \
+      + "*** End Patch"
+CODEX_GATE_CASES = [
+    (UPDATE.format("good_bratu_solver.py"), CODEX_NO_SKILL, True, "formatted file, only the skill listing"),
+    (UPDATE.format("good_bratu_solver.py"), CODEX_WITH_SKILL, False, "formatted file, SKILL.md was read"),
+    (UPDATE.format("bratu_settings.py"), CODEX_NO_SKILL, False, "file without 'Function tree:'"),
+    (ADD, CODEX_NO_SKILL, True, "new file in the format, skill not loaded"),
+]
+CODEX_CHECK_CASES = [
+    (UPDATE.format("good_bratu_solver.py"), 0, "file in the skill's format that passes"),
+    (UPDATE.format("bad_bratu_solver.py"), 2, "file with defensive code and a missing comment"),
+    (UPDATE.format("bratu_settings.py") + "\n" + UPDATE.format("bad_bratu_solver.py"), 2,
+     "two files in one patch, the second one bad"),
+]
+
+
+def run(script: Path, event: dict, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run([sys.executable, str(script), *args], input=json.dumps(event), capture_output=True,
                           text=True, encoding="utf-8")
 
 
@@ -68,6 +88,26 @@ def main() -> int:
               f"(expected {'deny' if expect_deny else 'allow'})  {path.name}: {what}")
         if not ok:
             print(result.stdout, result.stderr)
+    for patch, transcript, expect_deny, what in CODEX_GATE_CASES:
+        result = run(GATE, {"hook_event_name": "PreToolUse", "tool_name": "apply_patch", "cwd": str(FIXTURES),
+                            "tool_input": {"command": patch}, "transcript_path": str(transcript)})
+        denied = '"permissionDecision": "deny"' in result.stdout
+        ok = result.returncode == 0 and denied == expect_deny
+        failed += not ok
+        print(f"{'PASS' if ok else 'FAIL'}  codex gate   {'deny ' if denied else 'allow'} "
+              f"(expected {'deny' if expect_deny else 'allow'})  {what}")
+        if not ok:
+            print(result.stdout, result.stderr)
+    for patch, expected, what in CODEX_CHECK_CASES:
+        result = run(CHECK, {"hook_event_name": "PostToolUse", "tool_name": "apply_patch", "cwd": str(FIXTURES),
+                             "tool_input": {"command": patch}}, "--json")
+        blocked = '"decision": "block"' in result.stdout
+        ok = result.returncode == 0 and blocked == (expected == 2)
+        failed += not ok
+        print(f"{'PASS' if ok else 'FAIL'}  codex check  {'block' if blocked else 'pass '} "
+              f"(expected {'block' if expected == 2 else 'pass'})  {what}")
+        if not ok:
+            print(result.stderr)
     return 1 if failed else 0
 
 

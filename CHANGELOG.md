@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-12-14
+
+- Codex support: `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json` install the same skill in Codex; `hooks/codex-hooks.json` registers both hooks on `apply_patch`.
+- Hook scripts read Codex `apply_patch` input (several files per patch, paths relative to the session's folder) through the new `hook_input.py`. The gate also counts a read of the skill's SKILL.md or `$code-learner` as "skill loaded". `check_on_edit.py --json` returns problems as a JSON `block` decision, the form Codex feeds back to the model.
+- Skill: edit files only with the file-edit tool, not through shell commands or scripts, so the hook sees every edit; host-neutral wording of the self-check section.
+- `INSTALL_FOR_AGENTS.md`: install steps for an agent; README covers Codex, installing through an agent, and the language of plans and comments.
+- Tested in Codex (`codex exec`, isolated `CODEX_HOME`): one-line request → plan only; after confirmation the code was written with `apply_patch` and passed; the gate refused an edit before the skill was loaded; a missing comment was reported and fixed.
+
 ## 0.1.4 — 2026-12-11
 
 - Small changes that cannot change computed results (renames, comments, typos, alignment, output text) are made directly, without a plan or confirmation. Converting an existing file into the format still needs confirmation.

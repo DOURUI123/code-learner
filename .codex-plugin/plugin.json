@@ -1,0 +1,23 @@
+{
+  "name": "readable-scientific-code",
+  "version": "0.2.0",
+  "description": "Plan-first workflow for scientific calculation code that reads like a textbook: confirmed function tree, flowchart and numbered equations, then fully commented main-flow code checked by a hook.",
+  "author": {
+    "name": "Rui Dou"
+  },
+  "repository": "https://github.com/DOURUI123/readable-scientific-code",
+  "keywords": [
+    "scientific-computing",
+    "numerical-methods",
+    "fem",
+    "code-style",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/codex-hooks.json",
+  "interface": {
+    "displayName": "code-learner",
+    "shortDescription": "Plan first, then readable scientific code",
+    "category": "Coding"
+  }
+}

@@ -14,8 +14,8 @@ If the project has its own instructions (`AGENTS.md`, `CLAUDE.md` or similar), t
 1. **Investigate** the existing code, settings and equations.
 2. **Plan and stop**: present the plan in chat; write no code. (Small changes that cannot change results skip steps 2–3, see "Small changes".)
 3. **Confirm**: wait until the user confirms the plan.
-4. **Write** the code to the confirmed plan, in the format below.
-5. **Self-check**: a hook runs the format checks after every edit; fix what it reports, do not rerun the checks yourself.
+4. **Write** the code to the confirmed plan, in the format below. Edit files only with the file-edit tool (Write/Edit in Claude Code, apply_patch in Codex), never through a shell command or script, so the self-check hook sees every edit.
+5. **Self-check**: a hook runs the format checks after every edit; fix what it reports, do not rerun the checks yourself (where no hook is active, run them by hand, see section 5).
 6. **Regression** (existing code only): read [references/regression.md](references/regression.md).
 7. **Report**.
 
@@ -163,12 +163,12 @@ def solve_newton(a_initial, assemble_residual, assemble_jacobian, f, tol, max_it
 
 ## 5. Self-check
 
-The plugin's PostToolUse hook (`hooks/hooks.json` at the plugin root) runs `${CLAUDE_SKILL_DIR}/scripts/check_on_edit.py` after every Write/Edit of a `.py` file whose docstring has a line `Function tree:`. It reports missing or misaligned end-of-line comments, misaligned flowchart boxes, and try/except, raise, assert, isfinite, isnan or isinf in the syntax tree (lines marked `user-requested check` excepted). Fix everything it reports.
+The plugin's PostToolUse hook (`hooks/hooks.json` for Claude Code, `hooks/codex-hooks.json` for Codex, at the plugin root) runs `scripts/check_on_edit.py` of this skill after every file edit (Write/Edit in Claude Code, apply_patch in Codex) of a `.py` file whose docstring has a line `Function tree:`. It reports missing or misaligned end-of-line comments, misaligned flowchart boxes, and try/except, raise, assert, isfinite, isnan or isinf in the syntax tree (lines marked `user-requested check` excepted). Fix everything it reports.
 
-The hook runs on its own: a successful Write/Edit with no hook message means the file passed. Do not run the check scripts yourself while the hook is active. Run them by hand only where the hook is not active (for example when the skill is copied without the plugin):
+The hook runs on its own: a successful edit with no hook message means the file passed. Do not run the check scripts yourself while the hook is active. Run them by hand only where the hook is not active (for example when the skill is copied without the plugin, or Codex hooks are not trusted yet); the scripts are in `scripts/` next to this file:
 
-- `python "${CLAUDE_SKILL_DIR}/scripts/align_comments.py" <file.py>` — `--write` aligns comment columns in place;
-- `python "${CLAUDE_SKILL_DIR}/scripts/check_flowchart.py" <file>`.
+- `python scripts/align_comments.py <file.py>` — `--write` aligns comment columns in place;
+- `python scripts/check_flowchart.py <file>`.
 
 The hook cannot judge meaning. Check yourself:
 

@@ -1,0 +1,29 @@
+{
+  "description": "code-learner skill (Codex): before an apply_patch on a .py file in the skill's format, make sure the skill is loaded; after each edit, run the comment, flowchart and no-defensive-code checks and feed problems back to Codex.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${PLUGIN_ROOT}/skills/code-learner/scripts/pre_edit_gate.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${PLUGIN_ROOT}/skills/code-learner/scripts/check_on_edit.py\" --json",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
