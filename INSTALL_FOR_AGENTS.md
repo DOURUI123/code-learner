@@ -2,7 +2,7 @@
 
 This file is for an agent that installs the plugin for a user. The plugin contains one skill, `code-learner`, and two hooks. Install only this plugin; do not change other settings of the user's tools, and do not bypass any review step the tool asks the user to do.
 
-Requirements: Python 3 on the user's `PATH` (no extra packages). While the repository is private, the user needs read access to it and git credentials for GitHub (for example `gh auth login`).
+Requirements: Python 3 on the user's `PATH` (no extra packages) and git.
 
 ## Claude Code
 

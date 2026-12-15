@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-12-15
+
+- Released under the MIT License (`LICENSE`); the repository is public. Install notes no longer mention access to a private repository.
+
 ## 0.2.0 — 2026-12-14
 
 - Codex support: `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json` install the same skill in Codex; `hooks/codex-hooks.json` registers both hooks on `apply_patch`.

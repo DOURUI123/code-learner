@@ -52,8 +52,6 @@ The full rules are in [skills/code-learner/SKILL.md](skills/code-learner/SKILL.m
 
 ## Install
 
-While the repository is private you need read access and working GitHub credentials for git (for example `gh auth login`).
-
 ### Claude Code
 
 ```
@@ -134,6 +132,9 @@ CHANGELOG.md
 3. Try the change locally without publishing: `/plugin marketplace add <path-to-this-repository>` (or start Claude Code with `claude --plugin-dir <path>`), then run the behaviour tests in `tests/prompts.md`.
 4. Bump `version` in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`, add an entry to `CHANGELOG.md`, commit and push. Users update with `/plugin marketplace update` (Claude Code) or `codex plugin marketplace upgrade` (Codex).
 
-## Credits
+## License and credits
+
+MIT License, see [LICENSE](LICENSE). You are welcome to use, change and redistribute it; it was built around one person's coding habits, so adapting it into your own skill is encouraged.
+
 
 Ideas adapted from labmlai/annotated_deep_learning_paper_implementations (side-by-side notes, MIT), e-eight/scicomp-skills (numbered equations cited from code, MIT) and jwmurray/human-readable-code (split at natural boundaries, MIT).

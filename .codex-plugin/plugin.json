@@ -1,6 +1,6 @@
 {
   "name": "readable-scientific-code",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Plan-first workflow for scientific calculation code that reads like a textbook: confirmed function tree, flowchart and numbered equations, then fully commented main-flow code checked by a hook.",
   "author": {
     "name": "Rui Dou"
@@ -19,5 +19,6 @@
     "displayName": "code-learner",
     "shortDescription": "Plan first, then readable scientific code",
     "category": "Coding"
-  }
+  },
+  "license": "MIT"
 }
