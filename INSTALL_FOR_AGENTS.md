@@ -1,4 +1,4 @@
-# Install readable-scientific-code (code-learner) as an agent
+# Install code-learner as an agent
 
 This file is for an agent that installs the plugin for a user. The plugin contains one skill, `code-learner`, and two hooks. Install only this plugin; do not change other settings of the user's tools, and do not bypass any review step the tool asks the user to do.
 
@@ -9,24 +9,24 @@ Requirements: Python 3 on the user's `PATH` (no extra packages) and git.
 The plugin commands are typed in Claude Code itself. Ask the user to enter these two lines in a Claude Code session, or run the equivalent `claude plugin` commands in a terminal if they are available:
 
 ```
-/plugin marketplace add DOURUI123/readable-scientific-code
-/plugin install readable-scientific-code@readable-scientific-code
+/plugin marketplace add DOURUI123/code-learner
+/plugin install code-learner@code-learner
 ```
 
 ```
-claude plugin marketplace add DOURUI123/readable-scientific-code
-claude plugin install readable-scientific-code@readable-scientific-code
+claude plugin marketplace add DOURUI123/code-learner
+claude plugin install code-learner@code-learner
 ```
 
-Then ask the user to start a new session. Check: the skill `readable-scientific-code:code-learner` is listed.
+Then ask the user to start a new session. Check: the skill `code-learner:code-learner` is listed.
 
 ## Codex
 
 Run these commands one at a time:
 
 ```
-codex plugin marketplace add DOURUI123/readable-scientific-code
-codex plugin add readable-scientific-code@readable-scientific-code
+codex plugin marketplace add DOURUI123/code-learner
+codex plugin add code-learner@code-learner
 ```
 
 Then ask the user to restart Codex, open `/hooks` in a new Codex CLI session, inspect the two hooks of this plugin (`PreToolUse` and `PostToolUse`, both on `apply_patch`) and trust them. Stop there and let the user do it; do not trust hooks for them or work around the review.

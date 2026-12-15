@@ -1,4 +1,4 @@
-# readable-scientific-code
+# code-learner
 
 A plugin for Claude Code and Codex for writing scientific calculation code (physics, numerical methods, FEM/Newton, ML) that a researcher can read like a section of a textbook. It contains one skill, **`code-learner`**, and a hook that checks its output.
 
@@ -55,24 +55,24 @@ The full rules are in [skills/code-learner/SKILL.md](skills/code-learner/SKILL.m
 ### Claude Code
 
 ```
-/plugin marketplace add DOURUI123/readable-scientific-code
-/plugin install readable-scientific-code@readable-scientific-code
+/plugin marketplace add DOURUI123/code-learner
+/plugin install code-learner@code-learner
 ```
 
-Then start a new session. The skill is available in every project; Claude uses it when you ask for calculation code, or you can ask for it by name ("use code-learner"; its full name is `readable-scientific-code:code-learner`).
+Then start a new session. The skill is available in every project; Claude uses it when you ask for calculation code, or you can ask for it by name ("use code-learner"; its full name is `code-learner:code-learner`).
 
 ### Codex
 
 ```
-codex plugin marketplace add DOURUI123/readable-scientific-code
-codex plugin add readable-scientific-code@readable-scientific-code
+codex plugin marketplace add DOURUI123/code-learner
+codex plugin add code-learner@code-learner
 ```
 
 Restart Codex, open `/hooks` in the Codex CLI and trust the two hooks of this plugin (`PreToolUse` and `PostToolUse`); Codex runs a plugin's hooks only after you have reviewed them. Codex uses the skill when you ask for calculation code, or by name (`$code-learner`).
 
 ### Let your agent install it
 
-Give your agent the repository URL and ask it to install the plugin, for example: "Install the plugin from https://github.com/DOURUI123/readable-scientific-code for me." [INSTALL_FOR_AGENTS.md](INSTALL_FOR_AGENTS.md) tells it the steps for Claude Code and Codex.
+Give your agent the repository URL and ask it to install the plugin, for example: "Install the plugin from https://github.com/DOURUI123/code-learner for me." [INSTALL_FOR_AGENTS.md](INSTALL_FOR_AGENTS.md) tells it the steps for Claude Code and Codex.
 
 ### Requirements and language
 

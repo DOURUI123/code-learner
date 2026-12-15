@@ -1,14 +1,14 @@
 {
-  "name": "readable-scientific-code",
+  "name": "code-learner",
   "owner": {
     "name": "Rui Dou"
   },
   "metadata": {
-    "description": "Marketplace for the readable-scientific-code Claude Code plugin."
+    "description": "Marketplace for the code-learner Claude Code plugin."
   },
   "plugins": [
     {
-      "name": "readable-scientific-code",
+      "name": "code-learner",
       "source": "./",
       "description": "Plan-first workflow for readable scientific calculation code, with an automatic format check after every edit."
     }

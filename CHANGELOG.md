@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 — 2026-12-15
+
+- Renamed the repository, the plugin and the marketplace from `readable-scientific-code` to **`code-learner`** (GitHub: `DOURUI123/code-learner`; the old URL redirects). Install with `code-learner@code-learner`; the skill's full name is now `code-learner:code-learner`. Existing installs: remove the old plugin and marketplace and install again under the new name.
+
 ## 0.2.1 — 2026-12-15
 
 - Released under the MIT License (`LICENSE`); the repository is public. Install notes no longer mention access to a private repository.

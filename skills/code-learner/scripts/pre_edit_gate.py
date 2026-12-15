@@ -27,7 +27,7 @@ MARKER = re.compile(r"^Function tree:\s*$", re.MULTILINE)
 SKILL_LOADED = re.compile(r'"skill"\s*:\s*"[^"]*code-learner"|<command-name>[^<]*code-learner'  # Claude Code
                           r'|name: code-learner\b|\$[\w:-]*code-learner\b')                     # Codex
 
-REASON = ("This file is written in the code-learner format (readable-scientific-code plugin). Load the code-learner "
+REASON = ("This file is written in the code-learner format (code-learner plugin). Load the code-learner "
           "skill before editing it (Claude Code: Skill tool; Codex: read its SKILL.md), then follow it: small changes that cannot change results "
           "(renames, comments, typos, alignment, output text) go straight ahead; anything that touches the method or "
           "adds a function, parameter or check needs a plan the user confirms first (no defensive checks unless the "

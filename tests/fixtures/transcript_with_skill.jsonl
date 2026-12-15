@@ -1,2 +1,2 @@
 {"type":"user","message":{"role":"user","content":"Write a Bratu solver."}}
-{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_1","name":"Skill","input":{"skill":"readable-scientific-code:code-learner"}}]}}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_1","name":"Skill","input":{"skill":"code-learner:code-learner"}}]}}

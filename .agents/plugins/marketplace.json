@@ -1,11 +1,11 @@
 {
-  "name": "readable-scientific-code",
+  "name": "code-learner",
   "interface": {
-    "displayName": "readable-scientific-code"
+    "displayName": "code-learner"
   },
   "plugins": [
     {
-      "name": "readable-scientific-code",
+      "name": "code-learner",
       "source": {
         "source": "local",
         "path": "./"
